@@ -5,16 +5,31 @@ public class Maximise
 {
     public List<Staff> staffList = DataInput.staffList;
     public List<Job?> jobs = DataInput.staffActivities;
-    public void EliminateNulls()
+    public List<Job> EliminateNull(List<Job> jobs)
     {
-        jobs.RemoveAll(i => i == null);
+        List<Job> newJobs = jobs.ToList();
+        newJobs.RemoveAll(i => i == null);
+        return newJobs;
+    }
+    public List<Job> SelectStaff()
+    {
+
+        return [];
+    }
+    public void CalculateSuffering()
+    {
+
     }
     public void DistributeJobs()
     {
-        EliminateNulls();
-        foreach (Job job in jobs!)
+        List<Job> newJobs = EliminateNull(jobs!);
+        Staff staff = staffList[0];
+        foreach (Job job in newJobs)
         {
-
+            staff.AdjustSuffering(job);
+            staff.AssignJob(job);
+            staff.PlaceInCorrectPosition(job);
+            staffList[0].personalSchedule.jobs.Add(job!);
         }
     }
     public void FindCandidate(Job job)
